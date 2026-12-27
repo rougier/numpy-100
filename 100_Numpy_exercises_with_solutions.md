@@ -1275,7 +1275,7 @@ r_int = np.linspace(0, r.max(), 200) # regular spaced path
 x_int = np.interp(r_int, r, x)       # integrate path
 y_int = np.interp(r_int, r, y)
 ```
-#### 99. Given an integer n and a 2D array X, select from X the rows which can be interpreted as draws from a multinomial distribution with n degrees, i.e., the rows which only contain integers and which sum to n. (★★★)
+#### 99. Given a nonnegative integer n and a 2D array X, select the rows that could be counts from a multinomial distribution with n trials. Each row must contain only nonnegative integers and sum to n. (★★★)
 
 
 ```python
@@ -1283,9 +1283,11 @@ y_int = np.interp(r_int, r, y)
 
 X = np.asarray([[1.0, 0.0, 3.0, 8.0],
                 [2.0, 0.0, 1.0, 1.0],
-                [1.5, 2.5, 1.0, 0.0]])
+                [1.5, 2.5, 1.0, 0.0],
+                [-1.0, 2.0, 2.0, 1.0]])
 n = 4
 M = np.logical_and.reduce(np.mod(X, 1) == 0, axis=-1)
+M &= (X >= 0).all(axis=-1)
 M &= (X.sum(axis=-1) == n)
 print(X[M])
 ```
