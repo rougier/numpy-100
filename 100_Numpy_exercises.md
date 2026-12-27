@@ -244,6 +244,6 @@ np.sqrt(-1) == np.emath.sqrt(-1)
 
 #### 98. Considering a path described by two vectors (X,Y), how to sample it using equidistant samples (★★★)?
 
-#### 99. Given an integer n and a 2D array X, select from X the rows which can be interpreted as draws from a multinomial distribution with n degrees, i.e., the rows which only contain integers and which sum to n. (★★★)
+#### 99. Given a nonnegative integer n and a 2D array X, select the rows that could be counts from a multinomial distribution with n trials. Each row must contain only nonnegative integers and sum to n. (★★★)
 
 #### 100. Compute bootstrapped 95% confidence intervals for the mean of a 1D array X (i.e., resample the elements of an array with replacement N times, compute the mean of each sample, and then compute percentiles over the means). (★★★)
